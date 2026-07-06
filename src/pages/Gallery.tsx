@@ -1,53 +1,27 @@
-import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import gallery1 from "@/assets/gallery-1.jpeg";
-import gallery2 from "@/assets/gallery-2.jpeg";
-import gallery3 from "@/assets/gallery-3.jpeg";
-import gallery4 from "@/assets/gallery-4.jpeg";
 
-// Gallery images from local assets
-const galleryImages = [
-  {
-    src: gallery1,
-    alt: "Community farmers meeting with agricultural experts",
-    caption: "Farmer training and capacity building workshop",
-  },
-  {
-    src: gallery2,
-    alt: "School children receiving food supplies",
-    caption: "Institutional food distribution to local schools",
-  },
-  {
-    src: gallery3,
-    alt: "Agricultural processing facility",
-    caption: "Modern food processing and quality control",
-  },
-  {
-    src: gallery4,
-    alt: "Community stakeholders discussing food systems",
-    caption: "Multi-stakeholder dialogue on food security",
-  },
-  {
-    src: gallery1,
-    alt: "NGO representatives at supply chain meeting",
-    caption: "Partnership development with development organizations",
-  },
-  {
-    src: gallery2,
-    alt: "Local market with fresh produce",
-    caption: "Supporting local markets and value chains",
-  },
-];
+const eventGalleryImages = Object.entries(
+  import.meta.glob("@/assets/event_*.jpeg", { eager: true, import: "default" }) as Record<string, string>
+)
+  .sort(([a], [b]) => {
+    const aNumber = Number(a.match(/event_(\d+)/)?.[1] ?? 0);
+    const bNumber = Number(b.match(/event_(\d+)/)?.[1] ?? 0);
+    return aNumber - bNumber;
+  })
+  .map(([_, src], index) => ({
+    src,
+    alt: `Event gallery image ${index + 1}`,
+    caption: `Event activity ${index + 1}`,
+  }));
 
 const Gallery = () => {
-  const [selectedImage, setSelectedImage] = useState<typeof galleryImages[0] | null>(null);
 
   return (
     <Layout>
       {/* Hero */}
-      <section className="bg-gradient-to-b from-accent/20 to-bg py-12 md:py-20">
+      {/* <section className="bg-gradient-to-b from-accent/20 to-bg py-12 md:py-20">
         <div className="container">
           <div className="mx-auto max-w-3xl text-center">
             <h1 className="font-display text-3xl font-bold leading-tight text-foreground md:text-4xl lg:text-5xl">
@@ -58,7 +32,7 @@ const Gallery = () => {
             </p>
           </div>
         </div>
-      </section>
+      </section>  */}
 
       {/* Gallery */}
       <section className="py-16 md:py-24">
@@ -68,7 +42,7 @@ const Gallery = () => {
             subtitle="Photos from our community events, product launches, and institutional supply deliveries"
           />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {galleryImages.map((image, index) => (
+            {eventGalleryImages.map((image, index) => (
               <Dialog key={index}>
                 <DialogTrigger asChild>
                   <div className="group cursor-pointer overflow-hidden rounded-xl border border-border bg-card transition-all hover:shadow-lg">
