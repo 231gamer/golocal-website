@@ -8,17 +8,21 @@ const buttonVariants = cva(
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-base font-semibold ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0",
   {
     variants: {
-            variant: {
-        default: "bg-primary text-text-inverse hover:bg-primary-hover active:bg-primary-hover disabled:bg-primary/35 disabled:text-text-inverse/70",
-        destructive: "bg-danger text-text-inverse hover:bg-danger/90",
-        outline: "border-2 border-primary bg-transparent text-primary hover:bg-primary hover:text-text-inverse",
-        secondary: "border-2 border-accent bg-transparent text-accent hover:bg-accent hover:text-text-inverse",
-        ghost: "text-primary hover:bg-primary/10",
-        link: "text-primary underline-offset-4 hover:underline",
-        hero: "bg-green-600 text-white hover:bg-orange-500 hover:text-white shadow-lg",
-        heroOutline: "border-2 border-orange-500 bg-transparent text-white hover:bg-orange-500 hover:text-white",
-        success: "bg-accent text-text-inverse hover:bg-accent-hover",
-        whatsapp: "bg-[#25D366] text-white hover:bg-[#20BA5A] shadow-lg",
+      variant: {
+        default:
+          "bg-green-600 text-white hover:bg-orange-500 hover:text-black active:bg-orange-600 disabled:bg-green-600/35 disabled:text-white/70",
+        destructive: "bg-red-600 text-white hover:bg-red-700 hover:text-white",
+        outline:
+          "border-2 border-green-600 bg-transparent text-green-700 hover:bg-green-600 hover:text-white",
+        secondary:
+          "border-2 border-orange-500 bg-transparent text-orange-600 hover:bg-orange-500 hover:text-black",
+        ghost: "text-green-700 hover:bg-green-50 hover:text-green-800",
+        link: "text-orange-600 underline-offset-4 hover:text-orange-700 hover:underline",
+        hero: "bg-green-600 text-white hover:bg-orange-500 hover:text-black shadow-lg",
+        heroOutline:
+          "border-2 border-orange-500 bg-transparent text-green-700 hover:bg-orange-500 hover:text-black",
+        success: "bg-green-600 text-white hover:bg-green-700 hover:text-white",
+        whatsapp: "bg-[#25D366] text-white hover:bg-[#20BA5A] hover:text-black shadow-lg",
       },
       size: {
         default: "h-12 px-6 py-3",
